@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Nema Start
+Name[ar]=Nema Start
+Comment=Application menu of Nema Desktop
+Comment[ar]=قائمة التطبيقات في بيئة Nema
+Exec=nema-start
+Icon=nema-start
+Categories=System;
+NoDisplay=true

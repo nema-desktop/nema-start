@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Nema Start
+Comment=Keeps the application menu in memory so that it opens instantly
+Exec=nema-start --daemon
+TryExec=nema-start
+OnlyShowIn=Nema;
+NoDisplay=true
+X-Nema-Phase=2
+X-Nema-Restart=true

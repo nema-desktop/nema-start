@@ -1,0 +1,17 @@
+#!/usr/bin/python3
+"""nema-start: Nema Start, the application menu of Nema Desktop."""
+import os
+import sys
+
+_bin = os.path.dirname(os.path.realpath(__file__))
+for _path in (os.environ.get("NEMA_START_LIB"),
+              os.path.join(_bin, "..", "lib", "nema-start"),   # installed
+              os.path.join(_bin, "..")):                       # source checkout
+    if _path and os.path.isdir(os.path.join(_path, "nema_start")):
+        sys.path.insert(0, os.path.abspath(_path))
+        break
+
+from nema_start import cli  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(cli.main(sys.argv[1:]))
