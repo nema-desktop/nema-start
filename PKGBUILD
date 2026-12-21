@@ -10,7 +10,7 @@ depends=('python' 'python-gobject' 'gtk3' 'librsvg')
 optdepends=(
     'i3lock: screen lock button'
     'polkit-gnome: lets the restart/shut down/suspend buttons ask for permission when the session needs it'
-    'nema-session: the Logout button uses "nema-session --logout"'
+    'nema-session: the Logout button uses "nema-session -y logout" (closes applications cleanly)'
     'nema-panel: taskbar whose Nema button opens Nema Start'
 )
 makedepends=('make')

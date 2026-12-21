@@ -21,7 +21,7 @@ class Plan(unittest.TestCase):
 
     def test_logout_prefers_the_session_and_has_fallbacks(self):
         cmds = power.candidates("logout", {"XDG_SESSION_ID": "7"})
-        self.assertEqual(cmds[0], ["nema-session", "--logout"])
+        self.assertEqual(cmds[0], ["nema-session", "-y", "logout"])
         self.assertIn(["loginctl", "terminate-session", "7"], cmds)
         self.assertEqual(cmds[-1][0], "pkill")
         self.assertNotIn("terminate-session", sum(power.candidates("logout", {}), []))

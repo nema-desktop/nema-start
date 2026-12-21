@@ -23,7 +23,7 @@ def candidates(action, env=None):
         "suspend": [["systemctl", "suspend"], ["loginctl", "suspend"],
                     ["nema-power", "suspend"]],
         # The session knows best how to end itself; the rest are generic fallbacks.
-        "logout": ([["nema-session", "--logout"], ["nema-power", "logout", "--yes"]]
+        "logout": ([["nema-session", "-y", "logout"], ["nema-launch", "--logout"], ["nema-power", "logout", "--yes"]]
                    + ([["loginctl", "terminate-session", sid]] if sid else [])
                    + [["pkill", "-TERM", "-u", uid, "-x", "icewm-session"]]),
         "reboot": [["systemctl", "reboot"], ["loginctl", "reboot"],
@@ -46,7 +46,7 @@ def needs_confirm(action):
 INSTALL_HINT = {
     "lock": "Install a screen locker, for example i3lock.",
     "suspend": "systemd (systemctl) is needed.",
-    "logout": "nema-session is needed.",
+    "logout": "nema-session or nema-launch is needed.",
     "reboot": "systemd (systemctl) is needed.",
     "poweroff": "systemd (systemctl) is needed.",
 }

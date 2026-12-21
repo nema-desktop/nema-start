@@ -50,7 +50,7 @@ authentication agent is running).
 | --- | --- |
 | Lock | `nema-power lock`, `xdg-screensaver lock`, `i3lock`, `xsecurelock`, `slock`, `xscreensaver-command -lock`, `light-locker-command -l`, `dm-tool lock`, `loginctl lock-session` |
 | Suspend | `systemctl suspend`, `loginctl suspend`, `nema-power suspend` |
-| Log out | `nema-session --logout`, `nema-power logout`, `loginctl terminate-session`, `pkill icewm-session` |
+| Log out | `nema-session -y logout`, `nema-launch --logout`, `nema-power logout`, `loginctl terminate-session`, `pkill icewm-session` |
 | Restart | confirmation, then `systemctl reboot`, `loginctl reboot`, `nema-power reboot` |
 | Shut down | confirmation, then `systemctl poweroff`, `loginctl poweroff`, `nema-power poweroff` |
 
