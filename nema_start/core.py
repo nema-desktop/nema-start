@@ -90,7 +90,7 @@ CATEGORY_RULES = [  # first match wins, so "Settings" comes before "System"
     ("Utilities", {"Utility", "Accessories"}),
 ]
 CATEGORY_ORDER = [name for name, _ in CATEGORY_RULES]
-DEFAULT_FAVORITES = ["hel-terminal", "nemo", "hel-compress", "hpi", "firefox",
+DEFAULT_FAVORITES = ["hel-terminal", "nema-files", "hel-compress", "hpi", "firefox",
                      "chromium", "org.mozilla.firefox", "code"]
 
 

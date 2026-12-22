@@ -26,6 +26,7 @@ TEXT = {  # key: (English, Arabic)
                   "لا شيء هنا بعد\nالتطبيقات التي تفتحها ستظهر هنا"),
     "run": ("Run: ", "تشغيل: "),
     "copy": ("Press Enter to copy the result", "اضغط Enter لنسخ النتيجة"),
+    "admin": ("Run as administrator", "تشغيل كمسؤول"),
     "add_fav": ("Add to favorites", "إضافة إلى المفضلة"),
     "del_fav": ("Remove from favorites", "إزالة من المفضلة"),
     "lock": ("Lock", "قفل الشاشة"),

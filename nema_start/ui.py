@@ -1,6 +1,7 @@
 """The Nema Start window and application (GTK 3)."""
 import ctypes
 import os
+import shutil
 import socket
 import subprocess
 import sys
@@ -437,6 +438,16 @@ class StartWindow(Gtk.ApplicationWindow):
         self.state.record_launch(row.item.id)
         self.hide_menu()
 
+    def _launch_admin(self, filename):
+        """Run with administrator rights (nema-admin asks polkit for the password)."""
+        self.hide_menu()
+        try:
+            subprocess.Popen(["nema-admin", "app", filename], start_new_session=True,
+                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                             stderr=subprocess.DEVNULL)
+        except OSError as exc:
+            notify("Nema Start", str(exc))
+
     def _activate(self, row):
         if row is None:
             return
@@ -521,6 +532,11 @@ class StartWindow(Gtk.ApplicationWindow):
         entry = Gtk.MenuItem(label=tr("del_fav" if is_fav else "add_fav"))
         entry.connect("activate", lambda *_: self._toggle_favorite(row))
         menu.append(entry)
+        filename = getattr(row.app, "get_filename", lambda: None)()
+        if filename and shutil.which("nema-admin"):
+            admin = Gtk.MenuItem(label=tr("admin"))
+            admin.connect("activate", lambda *_: self._launch_admin(filename))
+            menu.append(admin)
         menu.show_all()
         self.menu_open = True
         self._release_input()          # the context menu needs the input for itself

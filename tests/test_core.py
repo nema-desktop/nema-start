@@ -85,9 +85,9 @@ class Categories(unittest.TestCase):
         self.assertEqual(core.category_of(None), "Other")
 
     def test_default_favorites(self):
-        ids = ["org.gnome.Foo.desktop", "nemo.desktop", "hel-terminal.desktop", "x.desktop"]
+        ids = ["org.gnome.Foo.desktop", "nema-files.desktop", "hel-terminal.desktop", "x.desktop"]
         self.assertEqual(core.resolve_default_favorites(ids),
-                         ["hel-terminal.desktop", "nemo.desktop"])
+                         ["hel-terminal.desktop", "nema-files.desktop"])
 
 
 class StateFile(unittest.TestCase):

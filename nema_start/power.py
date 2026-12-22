@@ -17,11 +17,11 @@ def candidates(action, env=None):
     sid = env.get("XDG_SESSION_ID")
     table = {
         "lock": [["nema-power", "lock"], ["xdg-screensaver", "lock"],
-                 ["i3lock", "-c", "233448"], ["xsecurelock"], ["slock"],
+                 ["nema-lock"], ["i3lock", "-c", "233448"], ["xsecurelock"], ["slock"],
                  ["xscreensaver-command", "-lock"], ["light-locker-command", "-l"],
                  ["dm-tool", "lock"], ["loginctl", "lock-session"]],
-        "suspend": [["systemctl", "suspend"], ["loginctl", "suspend"],
-                    ["nema-power", "suspend"]],
+        "suspend": [["nema-power", "suspend"], ["systemctl", "suspend"],
+                    ["loginctl", "suspend"]],
         # The session knows best how to end itself; the rest are generic fallbacks.
         "logout": ([["nema-session", "-y", "logout"], ["nema-launch", "--logout"], ["nema-power", "logout", "--yes"]]
                    + ([["loginctl", "terminate-session", sid]] if sid else [])
